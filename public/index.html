@@ -85,10 +85,14 @@ dialog form label{margin-top:10px}dialog form .row{margin-top:14px}
 #pageLabel{white-space:nowrap}
 #header{max-width:calc(100vw - 8px);flex-wrap:wrap}
 @media(max-height:400px){#sidebar{gap:3px;padding-top:44px;padding-bottom:3px}#catalogFilter{grid-template-columns:1fr 1fr;gap:3px}#catalogFilter input,#catalogFilter select{padding:4px;font-size:11px}}
+
+#header.toolbar-collapsed>:not(#toggleToolbar){display:none!important}
+#header.toolbar-collapsed{opacity:.78}
+#header.toolbar-collapsed:hover,#header.toolbar-collapsed:focus-within{opacity:1}
 </style>
 </head>
 <body>
-<header id="header"><div class="brand"><button id="toggleCatalog" aria-controls="sidebar" aria-expanded="true"></button><div><h1><span>▦</span> Mosaico</h1><p class="subtitle">Tu catálogo. Tu propia pantalla.</p></div></div><button class="primary" id="add">＋ Agregar video</button><button id="wake" type="button" aria-pressed="false"></button><button id="youtubeLogin" type="button"></button><button id="iptvButton" type="button"></button><button id="detachWindow" type="button"></button><button id="configButton" type="button"></button><button id="stopAll" type="button"></button><button id="reorganize" type="button"></button></header>
+<header id="header"><button id="toggleToolbar" type="button" aria-expanded="true" aria-controls="toggleCatalog add wake youtubeLogin iptvButton detachWindow configButton stopAll reorganize"></button><div class="brand"><button id="toggleCatalog" aria-controls="sidebar" aria-expanded="true"></button><div><h1><span>▦</span> Mosaico</h1><p class="subtitle">Tu catálogo. Tu propia pantalla.</p></div></div><button class="primary" id="add">＋ Agregar video</button><button id="wake" type="button" aria-pressed="false"></button><button id="youtubeLogin" type="button"></button><button id="iptvButton" type="button"></button><button id="detachWindow" type="button"></button><button id="configButton" type="button"></button><button id="stopAll" type="button"></button><button id="reorganize" type="button"></button></header>
 <div class="layout"><aside id="sidebar"><h2>Catálogo</h2><p class="small">Activá los videos que quieras ver. Los demás quedan guardados.</p><div class="row bulk"><button id="all">Activar todos</button><button id="none">Desactivar todos</button></div><div id="catalogFilter"><input id="channelSearch" type="search" placeholder="Buscar fuente o grupo" aria-label="Buscar fuente o grupo"><select id="listFilter" aria-label="Filtrar por lista"><option value="">Todas las fuentes</option></select></div><div id="catalog"></div><div id="catalogPager" class="row"><button id="previousPage" type="button" aria-label="Página anterior">‹</button><span id="pageLabel" class="small"></span><button id="nextPage" type="button" aria-label="Página siguiente">›</button></div><div id="messages"></div><footer class="small">Guardado en este navegador.<br>Un solo audio a la vez. Todos comienzan silenciados.</footer></aside>
 <main><div id="notice" class="notice" role="status"></div><div id="storageNotice" class="notice" role="status"></div><div id="apiNotice" class="notice" role="status"></div><p id="count"></p><div id="empty" class="empty"><strong>Un espacio para tus fuentes</strong>Agregá YouTube, una radio, un video directo o una página web.</div><div id="grid" class="grid"></div></main></div>
 <div id="backdrop" hidden></div>
@@ -217,6 +221,15 @@ const icons={
 function setIcon(node,icon,text){node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg>';node.classList.add('icon-button');node.title=text;node.setAttribute('aria-label',text)}
 function iconButton(icon,text,action){const b=button('',action);setIcon(b,icon,text);return b}
 
+function setToolbarCollapsed(collapsed){
+ $('header').classList.toggle('toolbar-collapsed',collapsed);
+ $('toggleToolbar').setAttribute('aria-expanded',String(!collapsed));
+ setIcon($('toggleToolbar'),collapsed?'forward':'back',collapsed?'Expandir botonera':'Contraer botonera');
+ try{localStorage.setItem(KEY+'.toolbarCollapsed',String(collapsed))}catch{}
+}
+$('toggleToolbar').onclick=()=>setToolbarCollapsed(!$('header').classList.contains('toolbar-collapsed'));
+let toolbarCollapsed=false;try{toolbarCollapsed=localStorage.getItem(KEY+'.toolbarCollapsed')==='true'}catch{}
+setToolbarCollapsed(toolbarCollapsed);
 function label(v){return v.title||(v.type==='youtube'?'YouTube · '+v.url:new URL(v.url).hostname)}
 function setCatalogCollapsed(collapsed){document.querySelector('.layout').classList.toggle('catalog-collapsed',collapsed);$('sidebar').hidden=collapsed;$('toggleCatalog').setAttribute('aria-expanded',String(!collapsed));setIcon($('toggleCatalog'),'menu',collapsed?'Mostrar catálogo':'Ocultar catálogo');try{localStorage.setItem(LEGACY_KEY+'.collapsed',String(collapsed))}catch{}}
 $('toggleCatalog').onclick=()=>setCatalogCollapsed(!$('sidebar').hidden);

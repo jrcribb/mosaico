@@ -117,3 +117,6 @@ El catálogo muestra sólo los canales que caben en su altura. Usá las flechas 
 El botón con icono **Reorganizar ventana · conservar filas** ajusta la proporción de las tarjetas y solicita redimensionar la ventana para reducir las franjas vacías, tomando 16:9 como referencia. Conserva la cantidad de filas actuales, aunque la última tenga menos canales. Esa cantidad se mantiene al redimensionar hasta que cambie el número de fuentes activas.
 
 El ajuste del tamaño funciona cuando el navegador lo permite, normalmente en una ventana abierta con **Separar ventana**. Las pestañas comunes y los navegadores de TV pueden impedirlo; Mosaico muestra un aviso y conserva las filas sin prometer que la ventana cambió de tamaño. Las franjas que formen parte de la imagen emitida no se pueden eliminar de esta forma.
+
+
+El primer botón de la botonera general permite **contraerla o expandirla**. Al contraerla queda únicamente una flecha visible para volver a abrirla, también en la ventana separada. El navegador recuerda esta preferencia. Contraer la botonera no cierra el catálogo ni detiene las transmisiones.
