@@ -42,7 +42,7 @@ La grilla ocupa el espacio disponible y reorganiza las tarjetas al cambiar el ta
 
 Cada tarjeta tiene controles para reproducir o pausar, detener, activar o silenciar el audio, enfocar y abrir la fuente fuera de Mosaico. El enlace externo puede reproducir sonido independientemente de la regla de audio de Mosaico.
 
-Mosaico mantiene un solo audio habilitado a la vez. Al activar el audio de otro video, silencia el anterior. Los videos comienzan silenciados y necesitan una acción del usuario para reproducirse con sonido.
+Mosaico mantiene un solo audio habilitado a la vez. Al activar el audio de otro video, silencia el anterior. Los videos comienzan silenciados y necesitan una acción del usuario para reproducirse con sonido. En los directos de YouTube, Mosaico vigila si el reproductor se queda más de 25 segundos detrás y lo adelanta automáticamente hacia el borde en vivo. La API permite estimar ese retraso porque en un directo su duración representa el tiempo transcurrido desde el inicio.
 
 Las radios se reproducen una por vez. Al cambiar de radio, Mosaico intenta aplicar un fundido de salida y entrada de medio segundo. El navegador o el stream pueden limitar este efecto. Cambiar a otra fuente detiene las radios.
 
