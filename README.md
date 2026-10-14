@@ -36,7 +36,7 @@ La botonera general está en la esquina superior izquierda. En una computadora, 
 - **Controles del video**: al pasar el cursor sobre una tarjeta aparecen sus controles. En pantallas táctiles, tocá la tarjeta para mostrarlos.
 - **Enfocar**: el icono de enfoque amplía esa tarjeta sobre las demás. Cerrá el enfoque con su botón o la tecla `Esc`.
 
-La grilla ocupa el espacio disponible y reorganiza las tarjetas al cambiar el tamaño de la ventana. La página oculta las barras de desplazamiento; la lista del catálogo tiene su propio desplazamiento cuando hace falta.
+La grilla ocupa el espacio disponible y reorganiza las tarjetas al cambiar el tamaño de la ventana. La página oculta las barras de desplazamiento; el catálogo usa páginas que caben en el panel y flechas para recorrerlas sin desplazamiento.
 
 ## Reproducción y audio
 
@@ -108,3 +108,12 @@ Borrar los datos del sitio en el navegador también borra el catálogo guardado 
 - **No se ve una página web en la tarjeta**: el sitio puede prohibir su inserción. Probá el enlace externo.
 - **No se abre la ventana separada**: habilitá ventanas emergentes para Mosaico.
 - **No ves tus fuentes en otro navegador**: exportá el catálogo del primero e importalo en el segundo.
+
+
+## Navegación en TV y ajuste de ventana
+
+El catálogo muestra sólo los canales que caben en su altura. Usá las flechas de página anterior/siguiente al pie para recorrerlos sin hacer scroll. También podés usar Page Up y Page Down con el foco en el panel. La búsqueda y los filtros siguen disponibles.
+
+El botón con icono **Reorganizar ventana · conservar filas** ajusta la proporción de las tarjetas y solicita redimensionar la ventana para reducir las franjas vacías, tomando 16:9 como referencia. Conserva la cantidad de filas actuales, aunque la última tenga menos canales. Esa cantidad se mantiene al redimensionar hasta que cambie el número de fuentes activas.
+
+El ajuste del tamaño funciona cuando el navegador lo permite, normalmente en una ventana abierta con **Separar ventana**. Las pestañas comunes y los navegadores de TV pueden impedirlo; Mosaico muestra un aviso y conserva las filas sin prometer que la ventana cambió de tamaño. Las franjas que formen parte de la imagen emitida no se pueden eliminar de esta forma.
