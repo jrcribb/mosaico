@@ -100,6 +100,8 @@ dialog form label{margin-top:10px}dialog form .row{margin-top:14px}
 .radio-source .card-top h3{padding-left:0!important}
 .radio-group .radio-cycle-next{position:absolute;top:5px;left:5px;z-index:15;background:#263a43;opacity:1}
 .radio-source .source-placeholder{gap:5px;padding:10px 45px;position:relative;z-index:4;pointer-events:none}
+/* Radio controls must paint above the persistent status background. */
+.radio-source .card-top,.radio-source .controls,.radio-source .status{z-index:5}
 .radio-source .radio-cycle-choice{pointer-events:auto;display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
 .radio-cycle-choice input{width:16px;height:16px;accent-color:#9fe0ba}
 .radio-badge{font-size:12px;color:#aeb9bf}
