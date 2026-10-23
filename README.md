@@ -30,7 +30,7 @@ La botonera general está en la esquina superior izquierda. En una computadora, 
 - **Catálogo**: el botón de menú muestra u oculta la lista lateral.
 - **Agregar fuente**: incorpora un canal o una página. Elegí el tipo, pegá su URL o ID de YouTube, asignale un alias y decidí si queda activo.
 - **Activar o desactivar una fuente**: usá la casilla junto a su alias en el catálogo. Desactivar una fuente la oculta de la grilla, pero la conserva en el catálogo.
-- **Mostrar fuentes**: activa las fuentes guardadas. Si hay varias radios, sólo se activa una radio a la vez. Mosaico avisa antes de activar más de 30 fuentes porque pueden consumir muchos recursos.
+- **Mostrar fuentes**: activa las fuentes guardadas. Todas las radios seleccionadas quedan visibles, agrupadas de a tres por tarjeta. Mosaico avisa antes de activar más de 30 fuentes porque pueden consumir muchos recursos.
 - **Desactivar fuentes**: detiene las fuentes activas y las oculta de la grilla.
 - **Buscar y filtrar**: buscá por alias o grupo y, cuando corresponda, filtrá por lista IPTV. Los catálogos extensos se muestran en páginas.
 - **Controles del video**: al pasar el cursor sobre una tarjeta aparecen sus controles. En pantallas táctiles, tocá la tarjeta para mostrarlos.
@@ -120,3 +120,12 @@ El ajuste del tamaño funciona cuando el navegador lo permite, normalmente en un
 
 
 El primer botón de la botonera general permite **contraerla o expandirla**. Al contraerla queda únicamente una flecha visible para volver a abrirla, también en la ventana separada. El navegador recuerda esta preferencia. Contraer la botonera no cierra el catálogo ni detiene las transmisiones.
+
+
+## Radios: visibilidad, reproducción y sonido
+
+Las radios visibles se agrupan en tarjetas de hasta tres emisoras, con controles independientes. La cuarta radio ocupa una nueva tarjeta. Marcar una fuente como activa significa mostrarla; no inicia su reproducción.
+
+Reproducir inicia la radio y cambia a Detener. Detener corta la conexión sin ocultar la ficha. Silenciar mantiene la reproducción sin sonido y conserva la ficha. Sólo el botón de ocultar o la casilla del catálogo la retiran de la grilla.
+
+Sólo una radio se reproduce a la vez: al iniciar otra, la anterior termina su fade de salida y se detiene antes de iniciar la nueva, que entra con fade. Sólo una fuente controlada por Mosaico tiene sonido; al seleccionar un video se detiene la radio, y al seleccionar una radio se silencian los videos. Páginas externas y enlaces abiertos fuera de Mosaico conservan las limitaciones de control del navegador.
