@@ -129,3 +129,6 @@ Las radios visibles se agrupan en tarjetas de hasta tres emisoras, con controles
 Reproducir inicia la radio y cambia a Detener. Detener corta la conexión sin ocultar la ficha. Silenciar mantiene la reproducción sin sonido y conserva la ficha. Sólo el botón de ocultar o la casilla del catálogo la retiran de la grilla.
 
 Sólo una radio se reproduce a la vez: al iniciar otra, la anterior termina su fade de salida y se detiene antes de iniciar la nueva, que entra con fade. Sólo una fuente controlada por Mosaico tiene sonido; al seleccionar un video se detiene la radio, y al seleccionar una radio se silencian los videos. Páginas externas y enlaces abiertos fuera de Mosaico conservan las limitaciones de control del navegador.
+
+### Ciclo de radios
+Cada radio muestra siempre su estado (detenida, conectando, reproduciendo o silenciada). La que reproduce se destaca en verde. La casilla «En el ciclo» incluye o excluye la emisora y se guarda localmente; inicialmente todas están incluidas. El botón circular de cada tarjeta pasa a la siguiente radio visible incluida, en el orden del catálogo, y vuelve al principio al llegar al final. El ciclo es común a todas las tarjetas de radios. La anterior se detiene con fade antes de iniciar la siguiente. Si sólo hay una, se reinicia; sin radios incluidas, el botón queda deshabilitado.
