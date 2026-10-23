@@ -98,15 +98,18 @@ dialog form label{margin-top:10px}dialog form .row{margin-top:14px}
 .radio-source .status{bottom:42px;padding:2px 6px;max-height:24px}
 .radio-source .controls{flex-wrap:nowrap}
 .radio-source .card-top h3{padding-left:0!important}
-.radio-group .radio-cycle-next{position:absolute;top:5px;left:5px;z-index:15;background:#263a43;opacity:1}
+.radio-group .radio-cycle-next{position:absolute;top:4px;right:4px;left:auto;z-index:15;background:#263a43;opacity:1}
 .radio-source .source-placeholder{gap:5px;padding:10px 45px;position:relative;z-index:4;pointer-events:none}
 /* Radio controls must paint above the persistent status background. */
 .radio-source .card-top,.radio-source .controls,.radio-source .status{z-index:5}
-.radio-source .radio-cycle-choice{pointer-events:auto;display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer}
-.radio-cycle-choice input{width:16px;height:16px;accent-color:#9fe0ba}
+.radio-source .radio-cycle-choice{pointer-events:auto;display:flex;align-items:center;gap:4px;font-size:10px;color:#8b9a9e;cursor:pointer}
+.radio-cycle-choice input{width:12px;height:12px;accent-color:#799b89}
 .radio-badge{font-size:12px;color:#aeb9bf}
 .radio-playing .source-placeholder{background:#163c32;box-shadow:inset 4px 0 #90e8b3}
 .radio-playing .radio-badge{color:#b7f8cc;font-weight:600}
+.radio-group[data-pool="cycle"]{padding-top:34px}
+.radio-group .radio-cycle-next{width:28px;height:28px;padding:5px;border-color:transparent;background:transparent;color:#a5b9b0}
+.radio-group .radio-cycle-next:hover,.radio-group .radio-cycle-next:focus-visible{background:#344b43;color:#dcf5e7}
 </style>
 </head>
 <body>
@@ -330,14 +333,31 @@ function chooseLayout(count,width,height,fixedRows=0){
 let lockedWallRows=0,lockedWallCount=0,currentWallRows=0;
 function wallTiles(){return [...$('grid').children].filter(c=>c.classList.contains('card')||c.classList.contains('radio-group'))}
 function groupRadios(){
- const radios=[...players.values()].filter(r=>r.type==='radio');
- const groups=[...$('grid').querySelectorAll(':scope > .radio-group')];
- for(let i=0;i<Math.ceil(radios.length/3);i++){
-  let group=groups[i];if(!group){group=el('section',undefined,'radio-group');group.setAttribute('aria-label','Radios · grupo '+(i+1));const cycle=iconButton('cycle','Ciclar radios · siguiente emisora',cycleRadio);cycle.classList.add('radio-cycle-next');group.append(cycle);$('grid').append(group)}
-  const members=radios.slice(i*3,i*3+3);group.style.gridTemplateRows='repeat('+members.length+',minmax(0,1fr))';
+ const radios=videos.filter(v=>v.type==='radio'&&players.has(v.id));
+ const existing=[...$('grid').querySelectorAll(':scope > .radio-group')];
+ const retained=[];
+ for(const inCycle of [true,false]){
+  const members=radios.filter(v=>(v.radioCycle!==false)===inCycle).map(v=>players.get(v.id));
+  if(!members.length)continue;
+  const key=inCycle?'cycle':'independent';
+  let group=existing.find(g=>g.dataset.pool===key);
+  if(!group){group=el('section',undefined,'radio-group');group.dataset.pool=key;group.setAttribute('aria-label',inCycle?'Radios en el ciclo':'Radios fuera del ciclo');
+   if(inCycle){const cycle=iconButton('cycle','Ciclar radios · siguiente emisora',cycleRadio);cycle.classList.add('radio-cycle-next');group.append(cycle)}
+   $('grid').append(group);
+  }
+  retained.push(group);
   for(const r of members)if(r.card.parentElement!==group)group.append(r.card);
  }
- for(const group of groups.slice(Math.ceil(radios.length/3)))group.remove();
+ for(const group of existing)if(!retained.includes(group))group.remove();
+}
+function fitRadioGroups(){
+ for(const group of $('grid').querySelectorAll(':scope > .radio-group')){
+  const count=group.querySelectorAll(':scope > .radio-source').length;
+  const box=group.getBoundingClientRect();
+  const columns=Math.max(1,Math.min(count,Math.round(Math.sqrt(count*box.width/Math.max(1,box.height)/3))));
+  group.style.gridTemplateColumns='repeat('+columns+',minmax(0,1fr))';
+  group.style.gridTemplateRows='repeat('+Math.ceil(count/columns)+',minmax(0,1fr))';
+ }
 }
 function fitWall(){
  const grid=$('grid'),bounds=grid.getBoundingClientRect();
@@ -345,7 +365,7 @@ function fitWall(){
  const cells=chooseLayout(wallTiles().length,bounds.width,bounds.height,lockedWallRows);
  currentWallRows=new Set(cells.map(c=>c.y)).size;
  $('reorganize').disabled=!wallTiles().length;
- wallTiles().forEach((card,i)=>{const cell=cells[i];if(!cell)return;for(const [name,value] of Object.entries({x:cell.x,y:cell.y,w:cell.width,h:cell.height}))card.style.setProperty('--tile-'+name,value+'px')});
+ wallTiles().forEach((card,i)=>{const cell=cells[i];if(!cell)return;for(const [name,value] of Object.entries({x:cell.x,y:cell.y,w:cell.width,h:cell.height}))card.style.setProperty('--tile-'+name,value+'px')});fitRadioGroups();
 }
 function reorganizeWall(){
  if(!wallTiles().length)return;
@@ -429,7 +449,7 @@ function makeCard(v){
  if(v.type==='radio'){
  const badge=el('span','○ Detenida','radio-badge'),poolLabel=el('label',undefined,'radio-cycle-choice'),pool=el('input');
  pool.type='checkbox';pool.checked=v.radioCycle!==false;pool.setAttribute('aria-label','Incluir '+label(v)+' en el ciclo');
- pool.onchange=()=>{v.radioCycle=pool.checked;save();paintRadios()};poolLabel.append(pool,document.createTextNode('En el ciclo'));
+ pool.onchange=()=>{v.radioCycle=pool.checked;save();groupRadios();scheduleWall();paintRadios()};poolLabel.append(pool,document.createTextNode('Ciclo'));
  placeholder.append(badge,poolLabel);r.radioBadge=badge;
  }
  status(r,v.type==='web'?'Si el sitio impide la inserción, usá el enlace externo.':'Lista · no conectada');

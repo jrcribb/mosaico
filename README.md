@@ -132,3 +132,6 @@ Sólo una radio se reproduce a la vez: al iniciar otra, la anterior termina su f
 
 ### Ciclo de radios
 Cada radio muestra siempre su estado (detenida, conectando, reproduciendo o silenciada). La que reproduce se destaca en verde. La casilla «En el ciclo» incluye o excluye la emisora y se guarda localmente; inicialmente todas están incluidas. El botón circular de cada tarjeta pasa a la siguiente radio visible incluida, en el orden del catálogo, y vuelve al principio al llegar al final. El ciclo es común a todas las tarjetas de radios. La anterior se detiene con fade antes de iniciar la siguiente. Si sólo hay una, se reinicia; sin radios incluidas, el botón queda deshabilitado.
+
+### Distribución de radios por ciclo
+Las radios visibles incluidas en el ciclo se reúnen en una sola tarjeta con una grilla interna adaptable. Las excluidas se reúnen en otra tarjeta. La casilla discreta «Ciclo» cambia la agrupación inmediatamente. El botón para avanzar queda en la esquina superior derecha de la tarjeta del ciclo. Esta distribución reemplaza el límite anterior de tres radios por tarjeta.
